@@ -22,3 +22,18 @@ StegoGuard is a local Windows system-tray utility that monitors incoming folders
 
 ```powershell
 pip install pystray pillow
+```
+2. Run the tray utility:
+```
+python -u "stegoguard_tray.py"
+```
+3. Building StegoGuard.exe
+- Install PyInstaller:
+```
+pip install pyinstaller
+```
+Build the standalone executable:
+```
+pyinstaller --onefile --windowed --name "StegoGuard" "stegoguard_tray.py"
+
+
