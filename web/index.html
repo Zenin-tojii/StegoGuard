@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StegoGuard — A local Windows system-tray utility that inspects files and images for hidden payloads and rebuilds clean copies before opening." />
+  <title>StegoGuard — Pre-Execution Payload Sanitization</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>StegoGuard</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#docs">Docs &amp; EXE Setup</a>
+        <a href="#security">Security</a>
+        <a href="#creator">Creator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Windows System-Tray Utility · Local Sanitization</p>
+          <h1>Inspect and strip hidden payloads before a file opens.</h1>
+          <p class="lead">
+            StegoGuard runs quietly in the Windows system tray, watches incoming folders like Downloads and messaging transfers, flags concealed data patterns, and writes clean output files locally without cloud uploads.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/Zenin-tojii" target="_blank" rel="noopener noreferrer">Get on GitHub</a>
+            <a class="btn btn-secondary" href="#docs">Read EXE Docs</a>
+          </div>
+        </div>
+
+        <aside class="status-panel" aria-label="Utility behavior summary">
+          <div class="panel-head">
+            <span class="badge">Local Execution</span>
+            <span class="mono">v1.0 · Win 10/11</span>
+          </div>
+          <dl class="spec-list">
+            <div>
+              <dt>Watched Targets</dt>
+              <dd>Downloads &amp; WhatsApp transfer paths</dd>
+            </div>
+            <div>
+              <dt>Sanitized Output</dt>
+              <dd class="mono">%LOCALAPPDATA%\StegoGuard\StegoGuard_Safe</dd>
+            </div>
+            <div>
+              <dt>Tray Controls</dt>
+              <dd>Pause/Resume, Clean Folder, Auto-Start, Quit</dd>
+            </div>
+            <div>
+              <dt>Network Activity</dt>
+              <dd>None required for local scanning</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Pipeline</p>
+          <h2>How StegoGuard processes files</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="card">
+            <span class="step-num mono">01</span>
+            <h3>Tray Watch</h3>
+            <p>Stays docked in the Windows system tray and checks incoming files in configured folders once file writes settle.</p>
+          </article>
+          <article class="card">
+            <span class="step-num mono">02</span>
+            <h3>Pattern &amp; Byte Inspection</h3>
+            <p>Audits image pixel planes and bit/byte structure for embedded payload markers or anomalous trailing data.</p>
+          </article>
+          <article class="card">
+            <span class="step-num mono">03</span>
+            <h3>Clean Rebuild &amp; Alert</h3>
+            <p>Strips hidden bit patterns, reconstructs a clean file into the safe folder, and triggers a desktop notification.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="docs" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Documentation</p>
+          <h2>Using the standalone EXE without Python</h2>
+        </div>
+
+        <div class="docs-grid">
+          <div class="card">
+            <h3>1. Run StegoGuard.exe</h3>
+            <p>Download the release binary from GitHub and launch <span class="mono">StegoGuard.exe</span> directly. No Python runtime is needed on the target PC.</p>
+            <pre class="code-box"><code>StegoGuard.exe
+# Tray icon appears near the Windows clock</code></pre>
+          </div>
+
+          <div class="card">
+            <h3>2. Windows Prompts &amp; Folders</h3>
+            <p>Unsigned indie executables may trigger Windows SmartScreen or Controlled Folder Access on protected folders.</p>
+            <ul class="clean-list">
+              <li>Select <strong>More info &rarr; Run anyway</strong> if SmartScreen warns on a new build.</li>
+              <li>Clean files are written to <span class="mono">StegoGuard_Safe</span> first to avoid protected-folder locks.</li>
+              <li>Add <span class="mono">StegoGuard.exe</span> under <em>Controlled folder access &rarr; Allow an app</em> if watching protected paths.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Security &amp; Scope</p>
+          <h2>Practical boundaries</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>What It Protects</h3>
+            <p>Reduces the chance of opening unmodified files carrying hidden LSB markers or trailing data from chats and downloads, keeping processing local on the machine.</p>
+          </div>
+          <div class="card accent-border">
+            <h3>What It Does Not Replace</h3>
+            <p>Local pattern stripping is one layer of defense—not a full enterprise endpoint suite or guaranteed defense against every steganographic or exploit technique.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="creator" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Creator</p>
+          <h2>Zenin toji</h2>
+        </div>
+
+        <div class="creator-box">
+          <p class="creator-bio">
+            Built by <strong>Zenin toji</strong> as a lightweight local file-sanitization utility and desktop tray project.
+          </p>
+          <div class="links-row">
+            <a class="link-pill" href="https://github.com/Zenin-tojii" target="_blank" rel="noopener noreferrer">GitHub · @Zenin-tojii</a>
+            <a class="link-pill" href="https://zenintoji.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio · zenintoji.vercel.app</a>
+            <a class="link-pill" href="https://www.instagram.com/__zenin_.toji__/" target="_blank" rel="noopener noreferrer">Instagram · __zenin_.toji__</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="mono">StegoGuard · Zenin toji</span>
+      <div class="footer-links">
+        <a href="https://github.com/Zenin-tojii" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://zenintoji.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <a href="https://www.instagram.com/__zenin_.toji__/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
