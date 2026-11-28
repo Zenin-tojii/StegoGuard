@@ -1,175 +1,201 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="StegoGuard — A local Windows system-tray utility that inspects files and images for hidden payloads and rebuilds clean copies before opening." />
-  <title>StegoGuard — Pre-Execution Payload Sanitization</title>
-  <link rel="stylesheet" href="./styles.css" />
-</head>
-<body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>StegoGuard</span>
-      </a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#how-it-works">How It Works</a>
-        <a href="#docs">Docs &amp; EXE Setup</a>
-        <a href="#security">Security</a>
-        <a href="#creator">Creator</a>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Download StegoGuard.exe for Windows to check incoming images for hidden payloads and save clean copies locally."
+    />
+    <title>Download StegoGuard.exe — Windows Tray File Sanitizer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="logo" href="#top">StegoGuard</a>
+        <nav class="site-nav" aria-label="Page sections">
+          <a href="#download">Download</a>
+          <a href="#behavior">How It Runs</a>
+          <a href="#windows-notes">Windows Prompts</a>
+          <a
+            href="https://github.com/Zenin-tojii/StegoGuard"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Source</a
+          >
+        </nav>
+      </div>
+    </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Windows System-Tray Utility · Local Sanitization</p>
-          <h1>Inspect and strip hidden payloads before a file opens.</h1>
-          <p class="lead">
-            StegoGuard runs quietly in the Windows system tray, watches incoming folders like Downloads and messaging transfers, flags concealed data patterns, and writes clean output files locally without cloud uploads.
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="https://github.com/Zenin-tojii" target="_blank" rel="noopener noreferrer">Get on GitHub</a>
-            <a class="btn btn-secondary" href="#docs">Read EXE Docs</a>
-          </div>
-        </div>
-
-        <aside class="status-panel" aria-label="Utility behavior summary">
-          <div class="panel-head">
-            <span class="badge">Local Execution</span>
-            <span class="mono">v1.0 · Win 10/11</span>
-          </div>
-          <dl class="spec-list">
-            <div>
-              <dt>Watched Targets</dt>
-              <dd>Downloads &amp; WhatsApp transfer paths</dd>
+    <main id="top">
+      <section id="download" class="hero">
+        <div class="wrap hero-layout">
+          <div>
+            <p class="tag">Windows 10 &amp; 11 · Standalone EXE</p>
+            <h1>StegoGuard.exe</h1>
+            <p class="subcopy">
+              Sits in your system tray, watches folders like Downloads and
+              WhatsApp transfers, strips hidden payload bits from images, and
+              drops a clean copy into your safe folder. No Python install
+              required.
+            </p>
+            <div class="cta-group">
+              <a
+                id="exe-download-btn"
+                class="download-btn"
+                href="https://github.com/Zenin-tojii/StegoGuard/releases/download/v1.0.0/StegoGuard.exe"
+                download="StegoGuard.exe"
+                rel="noopener noreferrer"
+                >Download StegoGuard.exe</a
+              >
+              <a
+                class="ghost-btn"
+                href="https://github.com/Zenin-tojii/StegoGuard/releases/tag/v1.0.0"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Release v1.0.0</a
+              >
             </div>
-            <div>
-              <dt>Sanitized Output</dt>
-              <dd class="mono">%LOCALAPPDATA%\StegoGuard\StegoGuard_Safe</dd>
-            </div>
-            <div>
-              <dt>Tray Controls</dt>
-              <dd>Pause/Resume, Clean Folder, Auto-Start, Quit</dd>
-            </div>
-            <div>
-              <dt>Network Activity</dt>
-              <dd>None required for local scanning</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <section id="how-it-works" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Pipeline</p>
-          <h2>How StegoGuard processes files</h2>
-        </div>
-
-        <div class="steps-grid">
-          <article class="card">
-            <span class="step-num mono">01</span>
-            <h3>Tray Watch</h3>
-            <p>Stays docked in the Windows system tray and checks incoming files in configured folders once file writes settle.</p>
-          </article>
-          <article class="card">
-            <span class="step-num mono">02</span>
-            <h3>Pattern &amp; Byte Inspection</h3>
-            <p>Audits image pixel planes and bit/byte structure for embedded payload markers or anomalous trailing data.</p>
-          </article>
-          <article class="card">
-            <span class="step-num mono">03</span>
-            <h3>Clean Rebuild &amp; Alert</h3>
-            <p>Strips hidden bit patterns, reconstructs a clean file into the safe folder, and triggers a desktop notification.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="docs" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Documentation</p>
-          <h2>Using the standalone EXE without Python</h2>
-        </div>
-
-        <div class="docs-grid">
-          <div class="card">
-            <h3>1. Run StegoGuard.exe</h3>
-            <p>Download the release binary from GitHub and launch <span class="mono">StegoGuard.exe</span> directly. No Python runtime is needed on the target PC.</p>
-            <pre class="code-box"><code>StegoGuard.exe
-# Tray icon appears near the Windows clock</code></pre>
+            <p class="meta-line mono">
+              Build v1.0.0 · 64-bit Windows · Runs from tray
+            </p>
           </div>
 
-          <div class="card">
-            <h3>2. Windows Prompts &amp; Folders</h3>
-            <p>Unsigned indie executables may trigger Windows SmartScreen or Controlled Folder Access on protected folders.</p>
-            <ul class="clean-list">
-              <li>Select <strong>More info &rarr; Run anyway</strong> if SmartScreen warns on a new build.</li>
-              <li>Clean files are written to <span class="mono">StegoGuard_Safe</span> first to avoid protected-folder locks.</li>
-              <li>Add <span class="mono">StegoGuard.exe</span> under <em>Controlled folder access &rarr; Allow an app</em> if watching protected paths.</li>
-            </ul>
+          <aside class="info-box" aria-label="What the executable does">
+            <h2>Quick Facts</h2>
+            <dl>
+              <div>
+                <dt>Watches</dt>
+                <dd>Downloads and detected WhatsApp transfer folders</dd>
+              </div>
+              <div>
+                <dt>Clean Output</dt>
+                <dd class="mono">%LOCALAPPDATA%\StegoGuard\StegoGuard_Safe</dd>
+              </div>
+              <div>
+                <dt>Tray Menu</dt>
+                <dd>
+                  Pause or resume scanning, open clean folder, toggle startup,
+                  quit
+                </dd>
+              </div>
+              <div>
+                <dt>Cloud Upload</dt>
+                <dd>None. Files stay on your PC</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section id="behavior" class="block">
+        <div class="wrap">
+          <h2>What happens when a file lands</h2>
+          <div class="grid-3">
+            <article class="panel">
+              <span class="num mono">01</span>
+              <h3>Waits for write to finish</h3>
+              <p>
+                Watches target folders in the background and waits until a file
+                finishes downloading before reading it.
+              </p>
+            </article>
+            <article class="panel">
+              <span class="num mono">02</span>
+              <h3>Checks for hidden data</h3>
+              <p>
+                Scans pixel and byte structure for hidden payload patterns
+                instead of blindly trusting every file.
+              </p>
+            </article>
+            <article class="panel">
+              <span class="num mono">03</span>
+              <h3>Writes a clean copy</h3>
+              <p>
+                Rebuilds a clean file in
+                <span class="mono">StegoGuard_Safe</span> and shows a tray alert
+                so you know what happened.
+              </p>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="security" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Security &amp; Scope</p>
-          <h2>Practical boundaries</h2>
-        </div>
-
-        <div class="two-col">
-          <div class="card">
-            <h3>What It Protects</h3>
-            <p>Reduces the chance of opening unmodified files carrying hidden LSB markers or trailing data from chats and downloads, keeping processing local on the machine.</p>
-          </div>
-          <div class="card accent-border">
-            <h3>What It Does Not Replace</h3>
-            <p>Local pattern stripping is one layer of defense—not a full enterprise endpoint suite or guaranteed defense against every steganographic or exploit technique.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="creator" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Creator</p>
-          <h2>Zenin toji</h2>
-        </div>
-
-        <div class="creator-box">
-          <p class="creator-bio">
-            Built by <strong>Zenin toji</strong> as a lightweight local file-sanitization utility and desktop tray project.
-          </p>
-          <div class="links-row">
-            <a class="link-pill" href="https://github.com/Zenin-tojii" target="_blank" rel="noopener noreferrer">GitHub · @Zenin-tojii</a>
-            <a class="link-pill" href="https://zenintoji.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio · zenintoji.vercel.app</a>
-            <a class="link-pill" href="https://www.instagram.com/__zenin_.toji__/" target="_blank" rel="noopener noreferrer">Instagram · __zenin_.toji__</a>
+      <section id="windows-notes" class="block block-alt">
+        <div class="wrap">
+          <h2>Windows prompts you might see</h2>
+          <div class="grid-2">
+            <article class="panel">
+              <h3>SmartScreen on first run</h3>
+              <p>
+                Because this <span class="mono">.exe</span> is not signed with a
+                paid certificate, Windows may show a protection screen the first
+                time you open it. Click <strong>More info</strong> and then
+                <strong>Run anyway</strong> if you built or trust the release.
+              </p>
+            </article>
+            <article class="panel accent-panel">
+              <h3>Controlled Folder Access</h3>
+              <p>
+                Clean output goes to
+                <span class="mono">%LOCALAPPDATA%</span> first so protected
+                folders do not block writes out of the box. If you watch or save
+                inside <span class="mono">Documents</span> or
+                <span class="mono">Pictures</span>, allow
+                <span class="mono">StegoGuard.exe</span> in Windows Security
+                under
+                <strong
+                  >Ransomware protection &rarr; Allow an app through Controlled
+                  folder access</strong
+                >.
+              </p>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span class="mono">StegoGuard · Zenin toji</span>
-      <div class="footer-links">
-        <a href="https://github.com/Zenin-tojii" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://zenintoji.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio</a>
-        <a href="https://www.instagram.com/__zenin_.toji__/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span class="mono">StegoGuard · Zenin toji</span>
+        <div class="footer-links">
+          <a
+            href="https://github.com/Zenin-tojii"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="https://zenintoji.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Portfolio</a
+          >
+          <a
+            href="https://www.instagram.com/__zenin_.toji__/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Instagram</a
+          >
+        </div>
       </div>
-    </div>
-  </footer>
-</body>
+    </footer>
+
+    <script>
+      document
+        .getElementById("exe-download-btn")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          const url = this.href;
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "StegoGuard.exe";
+          link.rel = "noopener noreferrer";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        });
+    </script>
+  </body>
 </html>
